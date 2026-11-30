@@ -112,3 +112,7 @@ nova/
 ## Licencia
 
 Este proyecto es software privativo / de uso interno para la institución educativa correspondiente. Todos los derechos reservados.
+
+## Actualización DevOps
+- Commit 7: Configuración de pipelines y operaciones de DevOps
+- Despliegue autorizado al branch laravel-v2
