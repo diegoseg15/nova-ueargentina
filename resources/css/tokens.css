@@ -1,0 +1,685 @@
+:root {
+    /* RGB helpers */
+    --color-primary-rgb: 124, 58, 237;
+    --color-success-rgb: 22, 163, 74;
+    --color-surface-rgb: 255, 255, 255;
+    --color-border-rgb: 226, 232, 240;
+    --color-shadow-rgb: 15, 23, 42;
+
+    /* Brand */
+    --color-primary: #7c3aed;
+    --color-primary-hover: #6d28d9;
+    --color-primary-strong: #5b21b6;
+    --color-primary-deep: #7e22ce;
+
+    --color-primary-soft: #f5f3ff;
+    --color-primary-soft-2: #ede9fe;
+    --color-primary-soft-3: #f3e8ff;
+    --color-primary-subtle: #faf5ff;
+    --color-primary-extra-soft: #fefcff;
+
+    --color-primary-border: #ddd6fe;
+    --color-primary-hover-border: #c4b5fd;
+
+    /* Text */
+    --color-text: #0f172a;
+    --color-text-soft: #334155;
+    --color-text-subtle: #475569;
+    --color-muted: #64748b;
+    --color-muted-light: #94a3b8;
+
+    /* Surface */
+    --color-page: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f8fafc;
+    --color-surface-muted: #f1f5f9;
+
+    /* Borders */
+    --color-border: #e2e8f0;
+    --color-border-soft: #eef2f7;
+    --color-border-strong: #cbd5e1;
+
+    /* Error / Danger */
+    --color-error: #b91c1c;
+    --color-error-strong: #991b1b;
+    --color-error-bg: #fef2f2;
+    --color-error-soft: #fee2e2;
+    --color-error-border: #fecaca;
+    --color-danger: #dc2626;
+
+    /* Success */
+    --color-success: #16a34a;
+    --color-success-strong: #15803d;
+    --color-success-dark: #14532d;
+    --color-success-text: #047857;
+    --color-success-muted: #166534;
+
+    --color-success-bg: #f0fdf4;
+    --color-success-soft: #dcfce7;
+    --color-success-soft-2: #ecfdf5;
+    --color-success-border: #bbf7d0;
+    --color-success-border-soft: #a7f3d0;
+
+    /* Info */
+    --color-info: #4338ca;
+    --color-info-strong: #3730a3;
+    --color-info-primary: #4f46e5;
+    --color-info-bg: #eef2ff;
+
+    /* Warning */
+    --color-warning: #92400e;
+    --color-warning-bg: #fef3c7;
+
+    /* Neutral */
+    --color-neutral-soft: #f1f5f9;
+
+    /* Shadows */
+    --shadow-sm: 0 10px 22px rgba(var(--color-shadow-rgb), 0.07);
+    --shadow-md: 0 14px 38px rgba(var(--color-shadow-rgb), 0.07);
+    --shadow-lg: 0 18px 48px rgba(var(--color-shadow-rgb), 0.08);
+    --shadow-xl: 0 28px 70px rgba(var(--color-shadow-rgb), 0.16);
+
+    --shadow-primary: 0 10px 22px rgba(var(--color-primary-rgb), 0.22);
+    --shadow-primary-hover: 0 12px 26px rgba(var(--color-primary-rgb), 0.26);
+
+    /* Focus */
+    --shadow-focus-primary: 0 0 0 4px rgba(var(--color-primary-rgb), 0.12);
+    --shadow-focus-success: 0 0 0 4px rgba(var(--color-success-rgb), 0.12);
+
+    /* Radius */
+    --radius-sm: 12px;
+    --radius-md: 13px;
+    --radius-lg: 16px;
+    --radius-xl: 18px;
+    --radius-2xl: 22px;
+    --radius-3xl: 26px;
+    --radius-full: 999px;
+
+    /* Transitions */
+    --transition-base: 0.18s ease;
+
+    /* Layout */
+    --page-padding: 32px;
+    --page-padding-mobile: 18px;
+
+    .main-content {
+        padding: 0;
+    }
+
+    .app-layout {
+        display: grid;
+        grid-template-columns: 288px minmax(0, 1fr);
+        min-height: 100vh;
+        background: #eef2f6;
+        transition: grid-template-columns 0.22s ease;
+    }
+
+    /* Sidebar base */
+    .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
+        background: #f8fafc;
+        border-right: 1px solid rgba(148, 163, 184, 0.28);
+        overflow: hidden;
+        z-index: 40;
+    }
+
+    .sidebar-shell {
+        height: 100%;
+        padding: 18px 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Header fijo */
+    .sidebar-top {
+        flex-shrink: 0;
+        display: grid;
+        grid-template-columns: 1fr 40px;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+        margin-bottom: 12px;
+    }
+
+    .institution-brand {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #111827;
+    }
+
+    .institution-brand__logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        background: #e2e8f0;
+        border: 1px dashed #94a3b8;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .institution-brand__logo span {
+        font-size: 11px;
+        font-weight: 800;
+        color: #475569;
+        letter-spacing: 0.04em;
+    }
+
+    .institution-brand__meta {
+        min-width: 0;
+    }
+
+    .institution-brand__meta strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .institution-brand__meta span {
+        display: block;
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    /* Botones generales */
+    .sidebar-collapse-button,
+    .mobile-menu-button {
+        border: none;
+        cursor: pointer;
+        color: #475569;
+        background: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.35);
+        transition:
+            background 0.18s ease,
+            color 0.18s ease,
+            transform 0.18s ease;
+    }
+
+    .sidebar-collapse-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+    }
+
+    .sidebar-collapse-button:hover,
+    .mobile-menu-button:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+
+    .sidebar-collapse-button i,
+    .mobile-menu-button i {
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    /* Área con scroll: solo menú principal */
+    .sidebar-main {
+        min-height: 0;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+    }
+
+    .sidebar-main::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar-main::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .sidebar-main::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 999px;
+    }
+
+    .sidebar-main::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        gap: 2px;
+        padding-bottom: 12px;
+    }
+
+    /* Parte inferior fija */
+    .sidebar-bottom {
+        position: relative;
+        flex-shrink: 0;
+        margin: 10px -12px 0;
+        padding: 12px 12px 0;
+        background: transparent;
+        border-top: 1px solid rgba(148, 163, 184, 0.28);
+        box-shadow: 0 -14px 24px rgba(15, 23, 42, 0.055);
+    }
+
+    /* Acciones inferiores: Configuración, Ayuda, Logout */
+    .sidebar-actions {
+        display: grid;
+        gap: 2px;
+        padding: 4px;
+        margin-bottom: 8px;
+        border-radius: 14px;
+        background: rgba(241, 245, 249, 0.55);
+    }
+
+    /* Links y botones del sidebar */
+    .sidebar-nav a,
+    .sidebar-actions a,
+    .sidebar-action-button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        color: #334155;
+        text-decoration: none;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+        transition:
+            background 0.18s ease,
+            color 0.18s ease,
+            box-shadow 0.18s ease;
+    }
+
+    .sidebar-actions a,
+    .sidebar-action-button {
+        min-height: 38px;
+        padding: 8px 10px;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-actions a:hover,
+    .sidebar-action-button:hover,
+    .sidebar-nav a.is-active {
+        background: #ffffff;
+        color: #0f172a;
+        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.35);
+    }
+
+    .sidebar-nav a.is-active {
+        font-weight: 750;
+    }
+
+    .sidebar-action-button {
+        color: #475569;
+    }
+
+    .sidebar-action-button:hover {
+        color: #0f172a;
+    }
+
+    .sidebar-logout-form {
+        margin: 0;
+    }
+
+    .nav-icon {
+        width: 20px;
+        height: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .nav-icon i,
+    .sidebar-collapse-button i,
+    .mobile-menu-button i {
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .nav-label,
+    .logout-label {
+        font-size: 14px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    /* Usuario */
+    .sidebar-user-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+        margin-bottom: 8px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .user-meta {
+        min-width: 0;
+    }
+
+    .user-meta strong {
+        display: block;
+        color: #0f172a;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-meta span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        text-transform: capitalize;
+        margin-top: 2px;
+    }
+
+    /* NOVA como marca informativa, no botón */
+    .nova-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        color: #1e1b4b;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .nova-brand__logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: #4f46e5;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .nova-brand__logo span {
+        font-size: 15px;
+        font-weight: 900;
+    }
+
+    .nova-brand__meta {
+        min-width: 0;
+    }
+
+    .nova-brand__meta strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: #1e1b4b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nova-brand__meta span {
+        display: block;
+        font-size: 11px;
+        color: #6366f1;
+        margin-top: 1px;
+    }
+
+    /* Main content */
+    .main-content {
+        min-width: 0;
+    }
+
+    .topbar {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .topbar h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .page-description {
+        color: var(--color-muted);
+        font-size: 14px;
+        margin: 6px 0 0;
+    }
+
+    .mobile-menu-button {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: none;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .sidebar-backdrop {
+        display: none;
+    }
+
+    /* Estado retraído desktop */
+    body.is-sidebar-collapsed .app-layout {
+        grid-template-columns: 78px minmax(0, 1fr);
+    }
+
+    body.is-sidebar-collapsed .sidebar-shell {
+        padding: 18px 10px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-bottom {
+        margin: 10px -10px 0;
+        padding: 12px 10px 0;
+    }
+
+    body.is-sidebar-collapsed .sidebar-top {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    body.is-sidebar-collapsed .institution-brand {
+        justify-content: center;
+    }
+
+    body.is-sidebar-collapsed .institution-brand__logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    body.is-sidebar-collapsed .institution-brand__meta,
+    body.is-sidebar-collapsed .nav-label,
+    body.is-sidebar-collapsed .user-meta,
+    body.is-sidebar-collapsed .logout-label,
+    body.is-sidebar-collapsed .nova-brand__meta {
+        display: none;
+    }
+
+    body.is-sidebar-collapsed .sidebar-collapse-button {
+        width: 46px;
+        height: 40px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-collapse-button i {
+        transform: rotate(180deg);
+    }
+
+    body.is-sidebar-collapsed .sidebar-nav a,
+    body.is-sidebar-collapsed .sidebar-actions a,
+    body.is-sidebar-collapsed .sidebar-action-button {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-main {
+        padding-right: 0;
+    }
+
+    body.is-sidebar-collapsed .nova-brand {
+        justify-content: center;
+        padding: 6px;
+    }
+
+    body.is-sidebar-collapsed .nova-brand__logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-user-card {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .mobile-topbar {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .mobile-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 16px;
+        }
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+        .app-layout {
+            grid-template-columns: 260px minmax(0, 1fr);
+        }
+
+        body.is-sidebar-collapsed .app-layout {
+            grid-template-columns: 78px minmax(0, 1fr);
+        }
+    }
+
+    /* Mobile drawer */
+    @media (max-width: 760px) {
+        .app-layout,
+        body.is-sidebar-collapsed .app-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .mobile-menu-button {
+            display: grid;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(288px, calc(100vw - 32px));
+            height: 100vh;
+            height: 100dvh;
+            transform: translateX(-105%);
+            transition: transform 0.24s ease;
+            box-shadow: 0 -14px 24px rgba(15, 23, 42, 0.055);
+            overflow: hidden;
+        }
+
+        .sidebar-bottom {
+            margin: 10px -12px 0;
+            padding: 12px 12px 0;
+        }
+
+        .sidebar-shell {
+            height: 100%;
+            padding: 18px 12px;
+        }
+
+        body.is-sidebar-mobile-open .sidebar {
+            transform: translateX(0);
+        }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.42);
+            opacity: 0;
+            pointer-events: none;
+            display: block;
+            transition: opacity 0.22s ease;
+            z-index: 30;
+        }
+
+        body.is-sidebar-mobile-open .sidebar-backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.is-sidebar-collapsed .institution-brand__meta,
+        body.is-sidebar-collapsed .nav-label,
+        body.is-sidebar-collapsed .user-meta,
+        body.is-sidebar-collapsed .logout-label,
+        body.is-sidebar-collapsed .nova-brand__meta {
+            display: block;
+        }
+
+        body.is-sidebar-collapsed .sidebar-top {
+            grid-template-columns: 1fr 40px;
+            justify-items: stretch;
+        }
+
+        body.is-sidebar-collapsed .institution-brand,
+        body.is-sidebar-collapsed .sidebar-nav a,
+        body.is-sidebar-collapsed .sidebar-actions a,
+        body.is-sidebar-collapsed .sidebar-action-button,
+        body.is-sidebar-collapsed .sidebar-user-card,
+        body.is-sidebar-collapsed .nova-brand {
+            justify-content: flex-start;
+        }
+
+        body.is-sidebar-collapsed .institution-brand__logo {
+            width: 50px;
+            height: 50px;
+        }
+
+        body.is-sidebar-collapsed .sidebar-collapse-button {
+            width: 40px;
+            height: 40px;
+        }
+
+        body.is-sidebar-collapsed .sidebar-collapse-button i {
+            transform: none;
+        }
+
+        .main-content {
+            padding: 22px;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+        }
+    }
+}

@@ -1,0 +1,591 @@
+/* =========================================================
+   PAYMENTS - REPORT
+   ========================================================= */
+
+/* =========================================================
+   SCREEN ACTIONS
+   ========================================================= */
+
+.payments-report-screen-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+
+.payments-report-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.payments-report-filters__action {
+    align-content: end;
+}
+
+/* =========================================================
+   REPORT ACTIONS
+   ========================================================= */
+
+.payments-report-screen-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================================================
+   PROFESSIONAL DOCUMENT HEADER
+   ========================================================= */
+
+.payment-report-document-header {
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    background: var(--color-surface);
+}
+
+/* Acento: una sola línea, no un bloque gigante */
+
+.payment-report-document-header__accent {
+    width: 100%;
+    height: 4px;
+
+    background: var(--color-primary);
+}
+
+/* =========================================================
+   MAIN HEADER
+   ========================================================= */
+
+.payment-report-document-header__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 32px;
+
+    padding: 20px 22px 18px;
+}
+
+/* =========================================================
+   INSTITUTION
+   ========================================================= */
+
+.payment-report-document-header__institution {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.payment-report-document-header__logo {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 auto;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    background: var(--color-surface);
+}
+
+.payment-report-document-header__logo img {
+    display: block;
+
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+}
+
+.payment-report-document-header__logo--placeholder {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+
+    font-size: 18px;
+    font-weight: 950;
+}
+
+.payment-report-document-header__institution-data {
+    display: grid;
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.payment-report-document-header__institution-data span,
+.payment-report-document-header__document > span {
+    color: var(--color-muted);
+
+    font-size: 10px;
+    font-weight: 850;
+
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.payment-report-document-header__institution-data strong {
+    overflow: hidden;
+
+    color: var(--color-text);
+
+    font-size: 17px;
+    font-weight: 950;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment-report-document-header__institution-data small {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* =========================================================
+   DOCUMENT TITLE
+   ========================================================= */
+
+.payment-report-document-header__document {
+    display: grid;
+
+    justify-items: end;
+
+    gap: 3px;
+
+    flex: 0 0 auto;
+
+    text-align: right;
+}
+
+.payment-report-document-header__document h1 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 27px;
+    font-weight: 950;
+
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+/* =========================================================
+   NOVA
+   ========================================================= */
+
+.payment-report-document-header__nova {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 5px;
+}
+
+.payment-report-document-header__nova img {
+    width: 26px;
+    height: 26px;
+
+    object-fit: contain;
+}
+
+.payment-report-document-header__nova > div {
+    display: grid;
+
+    justify-items: end;
+}
+
+.payment-report-document-header__nova strong {
+    color: var(--color-text);
+
+    font-size: 11px;
+    font-weight: 950;
+
+    line-height: 1;
+}
+
+.payment-report-document-header__nova small {
+    color: var(--color-muted);
+
+    font-size: 8px;
+
+    line-height: 1.2;
+}
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.payment-report-document-header__divider {
+    height: 1px;
+
+    margin: 0 22px;
+
+    background: var(--color-border);
+}
+
+/* =========================================================
+   METADATA
+   ========================================================= */
+
+.payment-report-document-header__meta {
+    display: grid;
+
+    grid-template-columns:
+        minmax(150px, 1.25fr)
+        minmax(140px, 1fr)
+        minmax(150px, 1fr)
+        minmax(170px, 1.2fr);
+
+    gap: 24px;
+
+    padding: 14px 22px 16px;
+}
+
+.payment-report-document-header__meta > div {
+    min-width: 0;
+}
+
+.payment-report-document-header__meta span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--color-muted);
+
+    font-size: 9px;
+    font-weight: 850;
+
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+}
+
+.payment-report-document-header__meta strong {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: 850;
+
+    line-height: 1.3;
+}
+
+/* =========================================================
+   REPORT SECTION
+   ========================================================= */
+
+.payments-report-section {
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   REPORT GRID
+   ========================================================= */
+
+.payments-report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    padding: 18px;
+}
+
+/* =========================================================
+   PAYMENT CARD
+   ========================================================= */
+
+.payment-report-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   PROOF
+   ========================================================= */
+
+.payment-report-card__proof {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--color-border);
+
+    background: var(--color-surface-muted);
+}
+
+.payment-report-card__proof-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.payment-report-card__proof-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.payment-report-card__proof-file,
+.payment-report-card__proof-empty {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+    align-content: center;
+
+    gap: 7px;
+
+    padding: 20px;
+
+    color: var(--color-muted);
+
+    text-align: center;
+    text-decoration: none;
+}
+
+.payment-report-card__proof-file i,
+.payment-report-card__proof-empty i {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--color-border);
+    border-radius: 17px;
+
+    background: var(--color-surface);
+
+    font-size: 25px;
+}
+
+.payment-report-card__proof-file strong,
+.payment-report-card__proof-empty strong {
+    color: var(--color-text);
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.payment-report-card__proof-file span,
+.payment-report-card__proof-empty span {
+    color: var(--color-muted);
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   CARD BODY
+   ========================================================= */
+
+.payment-report-card__body {
+    display: grid;
+
+    gap: 14px;
+
+    padding: 16px;
+}
+
+.payment-report-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.payment-report-card__eyebrow {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--color-primary);
+
+    font-size: 10px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+}
+
+.payment-report-card__top h3 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 15px;
+    font-weight: 950;
+}
+
+.payment-report-card__top small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--color-muted);
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   AMOUNT
+   ========================================================= */
+
+.payment-report-card__amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 11px 12px;
+
+    border: 1px solid var(--color-primary-border);
+    border-radius: 13px;
+
+    background: var(--color-primary-soft);
+}
+
+.payment-report-card__amount span {
+    color: var(--color-primary-strong);
+
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.payment-report-card__amount strong {
+    color: var(--color-primary-strong);
+
+    font-size: 20px;
+    font-weight: 950;
+}
+
+/* =========================================================
+   DETAILS
+   ========================================================= */
+
+.payment-report-card__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px 14px;
+
+    margin: 0;
+}
+
+.payment-report-card__details > div {
+    min-width: 0;
+}
+
+.payment-report-card__details dt {
+    margin: 0 0 3px;
+
+    color: var(--color-muted);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+}
+
+.payment-report-card__details dd {
+    margin: 0;
+
+    color: var(--color-text-soft);
+
+    font-size: 12px;
+    font-weight: 750;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   NOTES
+   ========================================================= */
+
+.payment-report-card__notes {
+    padding-top: 12px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.payment-report-card__notes span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--color-muted);
+
+    font-size: 10px;
+    font-weight: 850;
+
+    text-transform: uppercase;
+}
+
+.payment-report-card__notes p {
+    margin: 0;
+
+    color: var(--color-text-soft);
+
+    font-size: 12px;
+    line-height: 1.45;
+}

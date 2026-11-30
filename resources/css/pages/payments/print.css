@@ -1,0 +1,551 @@
+/* =========================================================
+   PAYMENTS - PRINT
+   A4 PORTRAIT
+   ========================================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    /* =====================================================
+       DOCUMENT
+       ===================================================== */
+
+    html,
+    body {
+        width: 202mm !important;
+        max-width: 202mm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #fff !important;
+    }
+
+    body {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    /* =====================================================
+       REMOVE APPLICATION LAYOUT
+       ===================================================== */
+
+    .app-layout,
+    .main-content,
+    .page-shell,
+    .payments-page,
+    .payments-report-page {
+        display: block !important;
+
+        width: 202mm !important;
+        max-width: 202mm !important;
+        min-width: 202mm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #fff !important;
+    }
+
+    .payments-shell {
+        display: block !important;
+
+        width: 202mm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* =====================================================
+       NEVER PRINT APPLICATION CONTROLS
+       ===================================================== */
+
+    .sidebar,
+    .sidebar-backdrop,
+    .mobile-topbar,
+    .mobile-menu-button,
+    .payments-report-screen-actions,
+    .payments-report-filters,
+    .payments-pagination,
+    .payments-hero__actions {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* =====================================================
+   DOCUMENT HEADER - HORIZONTAL
+   ===================================================== */
+
+    .payment-report-document-header {
+        width: 100% !important;
+
+        margin: 0 0 2mm !important;
+
+        border: 0.2mm solid var(--color-border) !important;
+        border-radius: 1mm !important;
+
+        background: #fff !important;
+
+        box-shadow: none !important;
+
+        overflow: hidden !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .payment-report-document-header__accent {
+        width: 100% !important;
+        height: 1.2mm !important;
+
+        background: var(--color-primary) !important;
+    }
+
+    /* =====================================================
+   MAIN ROW
+   ===================================================== */
+
+    .payment-report-document-header__main {
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto !important;
+
+        align-items: center !important;
+
+        gap: 6mm !important;
+
+        width: 100% !important;
+
+        padding: 2.5mm 3mm !important;
+    }
+
+    /* =====================================================
+   INSTITUTION - LEFT
+   ===================================================== */
+
+    .payment-report-document-header__institution {
+        display: flex !important;
+
+        flex-direction: row !important;
+
+        align-items: center !important;
+
+        gap: 2mm !important;
+
+        min-width: 0 !important;
+    }
+
+    .payment-report-document-header__logo {
+        width: 10mm !important;
+        height: 10mm !important;
+
+        display: grid !important;
+
+        place-items: center !important;
+
+        flex: 0 0 10mm !important;
+
+        border: 0.2mm solid var(--color-border) !important;
+        border-radius: 1.5mm !important;
+    }
+
+    .payment-report-document-header__logo img {
+        width: 8mm !important;
+        height: 8mm !important;
+
+        object-fit: contain !important;
+    }
+
+    .payment-report-document-header__logo--placeholder {
+        font-size: 8pt !important;
+    }
+
+    .payment-report-document-header__institution-data {
+        display: grid !important;
+
+        gap: 0.3mm !important;
+
+        min-width: 0 !important;
+    }
+
+    .payment-report-document-header__institution-data span {
+        font-size: 4pt !important;
+    }
+
+    .payment-report-document-header__institution-data strong {
+        font-size: 7pt !important;
+
+        white-space: nowrap !important;
+    }
+
+    .payment-report-document-header__institution-data small {
+        font-size: 4.5pt !important;
+    }
+
+    /* =====================================================
+   REPORT + NOVA - RIGHT
+   ===================================================== */
+
+    .payment-report-document-header__document {
+        display: grid !important;
+
+        grid-template-columns: auto auto !important;
+        grid-template-rows: auto auto !important;
+
+        align-items: center !important;
+
+        column-gap: 4mm !important;
+        row-gap: 0.3mm !important;
+
+        text-align: right !important;
+    }
+
+    .payment-report-document-header__document > span {
+        grid-column: 1;
+        grid-row: 1;
+
+        font-size: 4pt !important;
+
+        text-align: right !important;
+    }
+
+    .payment-report-document-header__document h1 {
+        grid-column: 1;
+        grid-row: 2;
+
+        margin: 0 !important;
+
+        font-size: 11pt !important;
+        line-height: 1 !important;
+
+        white-space: nowrap !important;
+
+        text-align: right !important;
+    }
+
+    /* NOVA */
+
+    .payment-report-document-header__nova {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+
+        display: flex !important;
+
+        flex-direction: row !important;
+
+        align-items: center !important;
+
+        gap: 1.2mm !important;
+
+        margin: 0 !important;
+        padding: 0 0 0 4mm !important;
+
+        border-left: 0.2mm solid var(--color-border) !important;
+    }
+
+    .payment-report-document-header__nova img {
+        width: 7mm !important;
+        height: 7mm !important;
+
+        object-fit: contain !important;
+    }
+
+    .payment-report-document-header__nova > div {
+        display: grid !important;
+
+        gap: 0.2mm !important;
+
+        justify-items: start !important;
+    }
+
+    .payment-report-document-header__nova strong {
+        font-size: 5.5pt !important;
+
+        white-space: nowrap !important;
+    }
+
+    .payment-report-document-header__nova small {
+        font-size: 3.5pt !important;
+
+        white-space: nowrap !important;
+    }
+
+    /* =====================================================
+       SUMMARY
+       ===================================================== */
+
+    .payments-summary-grid {
+        display: grid !important;
+
+        grid-template-columns: repeat(4, 1fr) !important;
+
+        gap: 1.5mm !important;
+
+        margin: 0 0 2mm !important;
+    }
+
+    .payments-summary-card {
+        min-height: 0 !important;
+
+        gap: 0.5mm !important;
+
+        padding: 1.5mm 2mm !important;
+
+        border: 0.2mm solid var(--color-border) !important;
+        border-radius: 1mm !important;
+
+        background: #fff !important;
+
+        box-shadow: none !important;
+    }
+
+    .payments-summary-card::before {
+        top: 1.5mm !important;
+        bottom: 1.5mm !important;
+
+        width: 0.6mm !important;
+    }
+
+    .payments-summary-card > span {
+        font-size: 4pt !important;
+    }
+
+    .payments-summary-card strong {
+        font-size: 9pt !important;
+    }
+
+    .payments-summary-card small {
+        font-size: 4pt !important;
+
+        line-height: 1.1 !important;
+    }
+
+    /* =====================================================
+       REPORT SECTION
+       ===================================================== */
+
+    .payments-report-section {
+        width: 100% !important;
+
+        overflow: visible !important;
+
+        border: 0 !important;
+        border-radius: 0 !important;
+
+        background: #fff !important;
+
+        box-shadow: none !important;
+    }
+
+    /* =====================================================
+       THREE PAYMENTS
+       ===================================================== */
+
+    .payments-report-grid {
+        display: grid !important;
+
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+        align-items: center !important;
+
+        gap: 5mm !important;
+
+        width: 100% !important;
+
+        padding: 2mm 0 0 !important;
+    }
+
+    /* =====================================================
+       PAYMENT CARD
+       ===================================================== */
+
+    .payment-report-card {
+        width: 95% !important;
+        min-width: 0 !important;
+
+        overflow: hidden !important;
+
+        border: 0.2mm solid var(--color-border) !important;
+        border-radius: 1mm !important;
+
+        background: #fff !important;
+
+        box-shadow: none !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* =====================================================
+       PROOF - EXACT 4:5 FRAME
+       ===================================================== */
+
+    .payment-report-card__proof {
+        width: 100% !important;
+        height: auto !important;
+
+        aspect-ratio: 4 / 5 !important;
+
+        overflow: hidden !important;
+
+        border-bottom: 0.2mm solid var(--color-border) !important;
+
+        background: var(--color-surface-muted) !important;
+    }
+
+    .payment-report-card__proof-link {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .payment-report-card__proof-image {
+        display: block !important;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        object-fit: contain !important;
+        object-position: center !important;
+    }
+
+    /* No proof */
+
+    .payment-report-card__proof-file,
+    .payment-report-card__proof-empty {
+        width: 100% !important;
+        height: 100% !important;
+
+        padding: 2mm !important;
+    }
+
+    .payment-report-card__proof-file i,
+    .payment-report-card__proof-empty i {
+        width: 8mm !important;
+        height: 8mm !important;
+
+        border-radius: 1.5mm !important;
+
+        font-size: 10pt !important;
+    }
+
+    .payment-report-card__proof-file strong,
+    .payment-report-card__proof-empty strong {
+        font-size: 5.5pt !important;
+    }
+
+    .payment-report-card__proof-file span,
+    .payment-report-card__proof-empty span {
+        font-size: 4.5pt !important;
+    }
+
+    /* =====================================================
+       PAYMENT BODY
+       ===================================================== */
+
+    .payment-report-card__body {
+        display: grid !important;
+
+        gap: 1.2mm !important;
+
+        padding: 1.7mm !important;
+    }
+
+    .payment-report-card__top {
+        gap: 1mm !important;
+    }
+
+    .payment-report-card__eyebrow {
+        margin-bottom: 0.3mm !important;
+
+        font-size: 4pt !important;
+    }
+
+    .payment-report-card__top h3 {
+        font-size: 6.3pt !important;
+
+        line-height: 1.05 !important;
+    }
+
+    .payment-report-card__top small {
+        margin-top: 0.3mm !important;
+
+        font-size: 4.5pt !important;
+    }
+
+    /* Status */
+
+    .payments-status {
+        min-height: 3.5mm !important;
+
+        padding: 0.5mm 1mm !important;
+
+        font-size: 4pt !important;
+    }
+
+    /* Amount */
+
+    .payment-report-card__amount {
+        padding: 1mm 1.3mm !important;
+
+        border-radius: 0.8mm !important;
+    }
+
+    .payment-report-card__amount span {
+        font-size: 4.3pt !important;
+    }
+
+    .payment-report-card__amount strong {
+        font-size: 7pt !important;
+    }
+
+    /* Details */
+
+    .payment-report-card__details {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 0.8mm 1.5mm !important;
+    }
+
+    .payment-report-card__details dt {
+        margin-bottom: 0.2mm !important;
+
+        font-size: 3.6pt !important;
+
+        line-height: 1 !important;
+    }
+
+    .payment-report-card__details dd {
+        font-size: 4.5pt !important;
+
+        line-height: 1.1 !important;
+    }
+
+    /* Notes */
+
+    .payment-report-card__notes {
+        padding-top: 0.8mm !important;
+    }
+
+    .payment-report-card__notes span {
+        font-size: 3.5pt !important;
+    }
+
+    .payment-report-card__notes p {
+        font-size: 4.3pt !important;
+
+        line-height: 1.1 !important;
+    }
+
+    /* =====================================================
+       LINKS
+       ===================================================== */
+
+    a[href]::after {
+        content: none !important;
+    }
+}

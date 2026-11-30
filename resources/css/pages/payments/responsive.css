@@ -1,0 +1,196 @@
+/* =========================================================
+   PAYMENTS - RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+    .payments-summary-grid,
+    .payments-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .payments-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .payments-panel__header {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .payments-toolbar {
+        width: 100%;
+    }
+
+    .payments-search {
+        flex: 1;
+    }
+
+    .payments-search input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    .payments-hero {
+        flex-direction: column;
+    }
+
+    .payments-hero__actions {
+        width: 100%;
+    }
+
+    .payments-primary-button,
+    .payments-secondary-button {
+        flex: 1;
+    }
+
+    .payments-report-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .payments-report-filters__action {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 720px) {
+    .payments-page {
+        padding: 18px;
+    }
+
+    .payments-hero {
+        padding: 18px;
+
+        border-radius: 18px;
+    }
+
+    .payments-hero__actions {
+        flex-direction: column;
+    }
+
+    .payments-primary-button,
+    .payments-secondary-button,
+    .payments-button {
+        width: 100%;
+    }
+
+    .payments-summary-grid,
+    .payments-stats,
+    .payment-form-grid,
+    .payments-report-filters,
+    .payments-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payments-report-grid {
+        padding: 14px;
+    }
+
+    .payment-form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .payments-toolbar {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 720px) {
+    .payment-report-document-header__band {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .payment-report-document-header__title {
+        text-align: left;
+    }
+
+    .payment-report-document-header__information {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-report-document-header__metadata {
+        flex-direction: column;
+    }
+
+    .payment-report-document-header__nova {
+        padding-top: 12px;
+        padding-left: 0;
+
+        border-top: 1px solid var(--color-border);
+        border-left: 0;
+    }
+
+    .payments-report-screen-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 720px) {
+    .payments-report-screen-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .payments-report-screen-actions .payments-primary-button,
+    .payments-report-screen-actions .payments-secondary-button {
+        width: auto;
+        flex: 0 0 auto;
+    }
+
+    .payment-report-document-header__main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .payment-report-document-header__document {
+        justify-items: start;
+        text-align: left;
+    }
+
+    .payment-report-document-header__nova > div {
+        justify-items: start;
+    }
+
+    .payment-report-document-header__meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+    }
+}
+
+@media (max-width: 720px) {
+    .payment-form-section {
+        padding: 18px;
+    }
+
+    .payment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-form-grid .student-entry-field--wide {
+        grid-column: auto;
+    }
+
+    .payment-upload {
+        align-items: flex-start;
+    }
+
+    .payment-upload__action {
+        display: none;
+    }
+
+    .payment-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .payment-form-actions .payments-primary-button,
+    .payment-form-actions .payments-secondary-button {
+        width: 100%;
+    }
+}

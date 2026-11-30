@@ -1,0 +1,487 @@
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--color-sidebar-bg);
+    border-right: 1px solid rgba(var(--color-muted-light-rgb), 0.28);
+    overflow: hidden;
+    z-index: 40;
+}
+
+.sidebar-shell {
+    height: 100%;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-top {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(var(--color-muted-light-rgb), 0.22);
+    margin-bottom: 12px;
+}
+
+.institution-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+.institution-brand__logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--color-border);
+    border: 1px dashed var(--color-muted-light);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.institution-brand__logo span {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--color-text-subtle);
+    letter-spacing: 0.04em;
+}
+
+.institution-brand__meta {
+    min-width: 0;
+}
+
+.institution-brand__meta strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.institution-brand__meta span {
+    display: block;
+    font-size: 12px;
+    color: var(--color-muted);
+    margin-top: 2px;
+}
+
+.sidebar-collapse-button,
+.mobile-menu-button {
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-subtle);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px rgba(var(--color-muted-light-rgb), 0.35);
+    transition:
+        background var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base);
+}
+
+.sidebar-collapse-button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+}
+
+.mobile-menu-button {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: none;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-collapse-button:hover,
+.mobile-menu-button:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.sidebar-collapse-button i,
+.mobile-menu-button i,
+.nav-icon i {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.sidebar-main {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+}
+
+.sidebar-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-main::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: var(--radius-full);
+}
+
+.sidebar-main::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-light);
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 12px;
+}
+
+.sidebar-bottom {
+    position: relative;
+    flex-shrink: 0;
+    margin: 10px -12px 0;
+    padding: 12px 12px 0;
+    background: transparent;
+    border-top: 1px solid rgba(var(--color-muted-light-rgb), 0.28);
+    box-shadow: var(--shadow-sidebar-bottom);
+}
+
+.sidebar-actions {
+    display: grid;
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background: rgba(var(--color-border-rgb), 0.55);
+}
+
+.sidebar-nav a,
+.sidebar-actions a,
+.sidebar-action-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-soft);
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        background var(--transition-base),
+        color var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.sidebar-actions a,
+.sidebar-action-button {
+    min-height: 38px;
+    padding: 8px 10px;
+}
+
+.sidebar-nav a:hover,
+.sidebar-actions a:hover,
+.sidebar-action-button:hover,
+.sidebar-nav a.is-active {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px rgba(var(--color-muted-light-rgb), 0.35);
+}
+
+.sidebar-nav a.is-active {
+    font-weight: 750;
+}
+
+.sidebar-action-button {
+    color: var(--color-text-subtle);
+}
+
+.sidebar-action-button:hover {
+    color: var(--color-text);
+}
+
+.sidebar-logout-form {
+    margin: 0;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-label,
+.logout-label {
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.sidebar-user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px rgba(var(--color-muted-light-rgb), 0.18);
+    margin-bottom: 8px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--color-avatar-bg);
+    color: var(--color-avatar-text);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.user-meta {
+    min-width: 0;
+}
+
+.user-meta strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-meta span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-transform: capitalize;
+    margin-top: 2px;
+}
+
+.nova-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    color: var(--color-nova-deep);
+    pointer-events: none;
+    user-select: none;
+}
+
+.nova-brand__logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--color-info-primary);
+    color: var(--color-surface);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.nova-brand__logo span {
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.nova-brand__meta {
+    min-width: 0;
+}
+
+.nova-brand__meta strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-nova-deep);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nova-brand__meta span {
+    display: block;
+    font-size: 11px;
+    color: var(--color-nova-accent);
+    margin-top: 1px;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+body.is-sidebar-collapsed .sidebar-shell {
+    padding: 18px 10px;
+}
+
+body.is-sidebar-collapsed .sidebar-bottom {
+    margin: 10px -10px 0;
+    padding: 12px 10px 0;
+}
+
+body.is-sidebar-collapsed .sidebar-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+
+body.is-sidebar-collapsed .institution-brand {
+    justify-content: center;
+}
+
+body.is-sidebar-collapsed .institution-brand__logo {
+    width: 46px;
+    height: 46px;
+}
+
+body.is-sidebar-collapsed .institution-brand__meta,
+body.is-sidebar-collapsed .nav-label,
+body.is-sidebar-collapsed .user-meta,
+body.is-sidebar-collapsed .logout-label,
+body.is-sidebar-collapsed .nova-brand__meta {
+    display: none;
+}
+
+body.is-sidebar-collapsed .sidebar-collapse-button {
+    width: 46px;
+    height: 40px;
+}
+
+body.is-sidebar-collapsed .sidebar-collapse-button i {
+    transform: rotate(180deg);
+}
+
+body.is-sidebar-collapsed .sidebar-nav a,
+body.is-sidebar-collapsed .sidebar-actions a,
+body.is-sidebar-collapsed .sidebar-action-button {
+    justify-content: center;
+    padding: 10px;
+}
+
+body.is-sidebar-collapsed .sidebar-main {
+    padding-right: 0;
+}
+
+body.is-sidebar-collapsed .nova-brand {
+    justify-content: center;
+    padding: 6px;
+}
+
+body.is-sidebar-collapsed .nova-brand__logo {
+    width: 36px;
+    height: 36px;
+}
+
+body.is-sidebar-collapsed .sidebar-user-card {
+    justify-content: center;
+    padding: 10px;
+}
+
+@media (max-width: 760px) {
+    .mobile-menu-button {
+        display: grid;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(288px, calc(100vw - 32px));
+        height: 100vh;
+        height: 100dvh;
+        transform: translateX(-105%);
+        transition: transform 0.24s ease;
+        box-shadow: var(--shadow-sidebar-bottom);
+        overflow: hidden;
+    }
+
+    .sidebar-bottom {
+        margin: 10px -12px 0;
+        padding: 12px 12px 0;
+    }
+
+    .sidebar-shell {
+        height: 100%;
+        padding: 18px 12px;
+    }
+
+    body.is-sidebar-mobile-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(var(--color-shadow-rgb), 0.42);
+        opacity: 0;
+        pointer-events: none;
+        display: block;
+        transition: opacity 0.22s ease;
+        z-index: 30;
+    }
+
+    body.is-sidebar-mobile-open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    body.is-sidebar-collapsed .institution-brand__meta,
+    body.is-sidebar-collapsed .nav-label,
+    body.is-sidebar-collapsed .user-meta,
+    body.is-sidebar-collapsed .logout-label,
+    body.is-sidebar-collapsed .nova-brand__meta {
+        display: block;
+    }
+
+    body.is-sidebar-collapsed .sidebar-top {
+        grid-template-columns: 1fr 40px;
+        justify-items: stretch;
+    }
+
+    body.is-sidebar-collapsed .institution-brand,
+    body.is-sidebar-collapsed .sidebar-nav a,
+    body.is-sidebar-collapsed .sidebar-actions a,
+    body.is-sidebar-collapsed .sidebar-action-button,
+    body.is-sidebar-collapsed .sidebar-user-card,
+    body.is-sidebar-collapsed .nova-brand {
+        justify-content: flex-start;
+    }
+
+    body.is-sidebar-collapsed .institution-brand__logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-collapse-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    body.is-sidebar-collapsed .sidebar-collapse-button i {
+        transform: none;
+    }
+}

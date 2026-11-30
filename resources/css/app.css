@@ -1,0 +1,18 @@
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+
+@import "./components/buttons.css";
+@import "./components/form-fields.css";
+@import "./components/alerts.css";
+@import "./components/sidebar.css";
+
+@import "./pages/dashboard.css";
+@import "./pages/settings-moodle.css";
+@import "./pages/students.css";
+@import "./pages/roles-permissions.css";
+@import "./pages/settings-modal.css";
+@import "./pages/student-entry-routes.css";
+@import "./pages/grades.css";
+@import "./pages/payments/index.css";

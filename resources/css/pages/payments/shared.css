@@ -1,0 +1,359 @@
+/* =========================================================
+   PAYMENTS - SHARED
+   ========================================================= */
+
+.payments-page {
+    display: grid;
+    gap: 18px;
+    padding: 32px;
+}
+
+.payments-shell {
+    display: grid;
+    gap: 18px;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.payments-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+
+    padding: 22px;
+
+    border: 1px solid rgba(var(--color-border-rgb), 0.95);
+    border-radius: 24px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-md);
+}
+
+.payments-hero__content {
+    min-width: 0;
+}
+
+.payments-hero__content > span {
+    display: inline-flex;
+
+    margin-bottom: 7px;
+
+    color: var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.payments-hero__content h1 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 26px;
+    font-weight: 950;
+
+    letter-spacing: -0.035em;
+}
+
+.payments-hero__content p {
+    max-width: 720px;
+
+    margin: 7px 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.payments-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.payments-primary-button,
+.payments-secondary-button,
+.payments-button {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 14px;
+
+    border-radius: var(--radius-md);
+
+    font-size: 14px;
+    font-weight: 850;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.payments-primary-button,
+.payments-button--primary {
+    border: none;
+
+    background: var(--color-primary);
+    color: var(--color-surface);
+
+    box-shadow: var(--shadow-primary);
+}
+
+.payments-primary-button:hover,
+.payments-button--primary:hover {
+    background: var(--color-primary-hover);
+
+    transform: translateY(-1px);
+
+    box-shadow: var(--shadow-primary-hover);
+}
+
+.payments-secondary-button,
+.payments-button--secondary {
+    border: 1px solid var(--color-border-strong);
+
+    background: var(--color-surface);
+    color: var(--color-text-soft);
+}
+
+.payments-secondary-button:hover,
+.payments-button--secondary:hover {
+    background: var(--color-surface-soft);
+
+    color: var(--color-text);
+}
+
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.payments-alert {
+    padding: 13px 15px;
+
+    border-radius: 16px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.payments-alert--success {
+    border: 1px solid var(--color-success-border);
+
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+.payments-alert--error {
+    border: 1px solid var(--color-error-border);
+
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.payments-summary-grid,
+.payments-stats {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.payments-summary-card,
+.payments-stat {
+    position: relative;
+
+    overflow: hidden;
+
+    display: grid;
+    gap: 8px;
+
+    min-height: 116px;
+
+    padding: 18px 18px 18px 20px;
+
+    border: 1px solid rgba(var(--color-border-rgb), 0.95);
+    border-radius: 20px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.payments-summary-card::before,
+.payments-stat::before {
+    content: "";
+
+    position: absolute;
+
+    top: 18px;
+    bottom: 18px;
+    left: 0;
+
+    width: 4px;
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-primary);
+}
+
+.payments-summary-card > span,
+.payments-stat > span {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+}
+
+.payments-summary-card strong,
+.payments-stat strong {
+    color: var(--color-text);
+
+    font-size: 28px;
+    font-weight: 950;
+
+    line-height: 1;
+}
+
+.payments-summary-card small,
+.payments-stat small {
+    color: var(--color-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.payments-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 28px;
+
+    padding: 5px 10px;
+
+    border-radius: var(--radius-full);
+
+    font-size: 12px;
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+.payments-status--confirmed,
+.payments-status.is-confirmed {
+    background: var(--color-success-soft);
+    color: var(--color-success-strong);
+}
+
+.payments-status--voided,
+.payments-status.is-voided {
+    background: var(--color-error-soft);
+    color: var(--color-error);
+}
+
+.payments-status--pending,
+.payments-status.is-pending {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.payments-muted {
+    color: var(--color-muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+.payments-empty {
+    min-height: 210px;
+
+    display: grid;
+    place-items: center;
+    gap: 7px;
+
+    padding: 28px;
+
+    text-align: center;
+}
+
+.payments-empty i {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 3px;
+
+    border-radius: 18px;
+
+    background: var(--color-primary-soft-3);
+    color: var(--color-primary-deep);
+
+    font-size: 24px;
+}
+
+.payments-empty strong {
+    color: var(--color-text);
+
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.payments-empty p {
+    max-width: 420px;
+
+    margin: 0;
+
+    color: var(--color-muted);
+
+    font-size: 14px;
+    line-height: 1.45;
+}

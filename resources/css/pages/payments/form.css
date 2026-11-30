@@ -1,0 +1,751 @@
+/* =========================================================
+   PAYMENTS - CREATE FORM
+   ========================================================= */
+
+.payment-form {
+    display: grid;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+}
+
+/* =========================================================
+   BOX MODEL
+   Evita overflow causado por width: 100% + padding + border
+   ========================================================= */
+
+.payment-form,
+.payment-form *,
+.payment-form *::before,
+.payment-form *::after {
+    box-sizing: border-box;
+}
+
+.payment-form-card,
+.payment-form-section,
+.payment-form-grid,
+.payment-form-grid > *,
+.payment-form-card .student-entry-field {
+    min-width: 0;
+}
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.payment-form-card {
+    width: 100%;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.payment-form-section {
+    width: 100%;
+
+    padding: 22px;
+}
+
+.payment-form-section + .payment-form-section {
+    border-top: 1px solid var(--color-border);
+}
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.payment-form-section__header {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.payment-form-section__number {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 30px;
+
+    border-radius: 9px;
+
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 950;
+}
+
+.payment-form-section__header > div {
+    min-width: 0;
+}
+
+.payment-form-section__header h2 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 16px;
+    font-weight: 900;
+
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.payment-form-section__header p {
+    margin: 4px 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.payment-form-grid {
+    display: grid;
+
+    width: 100%;
+    max-width: 100%;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.payment-form-grid .student-entry-field--wide {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FIELDS
+   ========================================================= */
+
+.payment-form-card .student-entry-field {
+    display: grid;
+    align-content: start;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 7px;
+}
+
+.payment-form-card .student-entry-field > label {
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: 850;
+
+    line-height: 1.3;
+}
+
+/* Inputs */
+
+.payment-form-card .student-entry-field input:not([type="file"]),
+.payment-form-card .student-entry-field select,
+.payment-form-card .student-entry-field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    font: inherit;
+
+    outline: none;
+
+    transition:
+        border-color var(--transition-base),
+        box-shadow var(--transition-base),
+        background var(--transition-base);
+}
+
+.payment-form-card .student-entry-field input:not([type="file"]),
+.payment-form-card .student-entry-field select {
+    min-height: 44px;
+
+    padding: 9px 11px;
+}
+
+.payment-form-card .student-entry-field textarea {
+    min-height: 112px;
+
+    padding: 11px 12px;
+
+    resize: vertical;
+}
+
+/* Placeholder */
+
+.payment-form-card .student-entry-field input::placeholder,
+.payment-form-card .student-entry-field textarea::placeholder {
+    color: var(--color-muted);
+}
+
+/* Focus */
+
+.payment-form-card .student-entry-field input:focus,
+.payment-form-card .student-entry-field select:focus,
+.payment-form-card .student-entry-field textarea:focus {
+    border-color: var(--color-primary);
+
+    box-shadow: var(--shadow-focus-primary);
+}
+
+/* Invalid */
+
+.payment-form-card .student-entry-field input:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error-border);
+}
+
+/* =========================================================
+   FIELD HELP
+   ========================================================= */
+
+.payment-field-help {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.payment-required-indicator {
+    color: var(--color-error);
+
+    font-weight: 950;
+}
+
+.field-error {
+    color: var(--color-error);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+/* =========================================================
+   VALIDATION SUMMARY
+   ========================================================= */
+
+.payment-form-errors {
+    display: flex;
+    align-items: flex-start;
+
+    width: 100%;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border: 1px solid var(--color-error-border);
+    border-radius: 12px;
+
+    background: var(--color-error-bg);
+    color: var(--color-error);
+}
+
+.payment-form-errors__icon {
+    flex: 0 0 auto;
+
+    font-size: 21px;
+}
+
+.payment-form-errors > div:last-child {
+    min-width: 0;
+}
+
+.payment-form-errors strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.payment-form-errors p {
+    margin: 0;
+
+    font-size: 12px;
+}
+
+.payment-form-errors ul {
+    margin: 8px 0 0;
+
+    padding-left: 17px;
+
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* =========================================================
+   AMOUNT INPUT
+   ========================================================= */
+
+.payment-amount-input {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.payment-amount-input__currency {
+    position: absolute;
+
+    top: 50%;
+    left: 12px;
+
+    z-index: 1;
+
+    transform: translateY(-50%);
+
+    color: var(--color-text-soft);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    pointer-events: none;
+}
+
+.payment-form-card .student-entry-field .payment-amount-input input {
+    width: 100%;
+    max-width: 100%;
+
+    padding-left: 30px;
+}
+
+/* =========================================================
+   UPLOAD AREA
+   ========================================================= */
+
+.payment-upload {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 12px;
+
+    min-height: 86px;
+
+    padding: 14px;
+
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 12px;
+
+    background: var(--color-surface-soft);
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition-base),
+        background var(--transition-base);
+}
+
+.payment-upload:hover {
+    border-color: var(--color-primary);
+
+    background: var(--color-primary-subtle);
+}
+
+/* Upload icon */
+
+.payment-upload__icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 42px;
+
+    border-radius: 10px;
+
+    background: var(--color-surface);
+    color: var(--color-primary);
+
+    font-size: 20px;
+}
+
+/* Upload text */
+
+.payment-upload__content {
+    display: grid;
+
+    min-width: 0;
+
+    gap: 3px;
+
+    flex: 1 1 auto;
+}
+
+.payment-upload__content strong {
+    overflow: hidden;
+
+    color: var(--color-text);
+
+    font-size: 13px;
+    font-weight: 900;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment-upload__content small {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+/* Upload button */
+
+.payment-upload__action {
+    flex: 0 0 auto;
+
+    padding: 7px 10px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    font-size: 11px;
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   REAL FILE INPUT
+   Hidden visually, but still associated with its label.
+   Higher specificity prevents global form styles from
+   expanding it to width: 100%.
+   ========================================================= */
+
+.payment-form-card .student-entry-field .payment-upload__input {
+    position: absolute !important;
+
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 1px !important;
+    min-height: 1px !important;
+    max-width: 1px !important;
+    max-height: 1px !important;
+
+    margin: -1px !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    border: 0 !important;
+
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+
+    white-space: nowrap !important;
+}
+
+/* =========================================================
+   SELECTED FILE
+   ========================================================= */
+
+.payment-upload-file {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    background: var(--color-surface);
+}
+
+/* =========================================================
+   IMAGE PREVIEW
+   ========================================================= */
+
+.payment-upload-file__preview {
+    width: 64px;
+    height: 64px;
+
+    min-width: 64px;
+    min-height: 64px;
+
+    max-width: 64px;
+    max-height: 64px;
+
+    display: block;
+
+    flex: 0 0 64px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    background: var(--color-surface-muted);
+}
+
+.payment-upload-file__preview[hidden] {
+    display: none;
+}
+
+.payment-upload-file__preview img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: var(--color-surface-muted);
+}
+
+/* =========================================================
+   FILE ICON
+   ========================================================= */
+
+.payment-upload-file__icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 48px;
+
+    border-radius: 10px;
+
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+
+    font-size: 22px;
+}
+
+.payment-upload-file__icon[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   FILE INFORMATION
+   ========================================================= */
+
+.payment-upload-file__info {
+    display: grid;
+
+    min-width: 0;
+
+    gap: 2px;
+
+    flex: 1 1 auto;
+}
+
+.payment-upload-file__info strong {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: 850;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment-upload-file__info small {
+    color: var(--color-muted);
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   REMOVE FILE BUTTON
+   ========================================================= */
+
+.payment-upload-file button {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 30px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--color-muted);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-base),
+        color var(--transition-base);
+}
+
+.payment-upload-file button:hover {
+    background: var(--color-surface-soft);
+    color: var(--color-error);
+}
+
+.payment-upload-file button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   TEXTAREA META
+   ========================================================= */
+
+.payment-textarea-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    color: var(--color-muted);
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.payment-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    gap: 10px;
+
+    padding-top: 2px;
+}
+
+.payment-form-actions button:disabled {
+    opacity: 0.65;
+
+    cursor: wait;
+
+    transform: none;
+}
+
+/* =========================================================
+   RESPONSIVE SAFETY
+   ========================================================= */
+
+@media (max-width: 720px) {
+    .payment-form-section {
+        padding: 18px;
+    }
+
+    .payment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-form-grid .student-entry-field--wide {
+        grid-column: auto;
+    }
+
+    .payment-upload {
+        align-items: flex-start;
+    }
+
+    .payment-upload__action {
+        display: none;
+    }
+
+    .payment-upload-file {
+        align-items: center;
+    }
+
+    .payment-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .payment-form-actions .payments-primary-button,
+    .payment-form-actions .payments-secondary-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   PAYMENT EDIT - CURRENT PROOF
+   ========================================================= */
+
+.payment-current-proof-link {
+    width: fit-content;
+
+    color: var(--color-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.payment-current-proof-link:hover {
+    text-decoration: underline;
+}
+
+.payment-proof-restore {
+    width: fit-content;
+    justify-self: start;
+}
