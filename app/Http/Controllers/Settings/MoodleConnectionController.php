@@ -63,9 +63,15 @@ class MoodleConnectionController extends Controller
 
         $this->authorizeInstitutionAccess($moodleConnection, $user);
 
+        $moodleConnection->loadMissing('institution');
+
+        $institutions = $moodleConnection->institution
+            ? collect([$moodleConnection->institution])
+            : collect();
+
         return view('settings.moodle-connections.edit', [
             'connection' => $moodleConnection,
-            'institution' => $user->institution,
+            'institutions' => $institutions,
             'canManageMoodleTokens' => $user->hasPermission('moodle_connections.tokens.manage'),
         ]);
     }
@@ -104,6 +110,12 @@ class MoodleConnectionController extends Controller
         $user = $this->currentUser();
 
         $this->authorizeInstitutionAccess($moodleConnection, $user);
+
+        if ($moodleConnection->hasAssociatedPayments()) {
+            return redirect()
+                ->back()
+                ->with('error', 'No se puede eliminar la conexión porque tiene pagos registrados asociados.');
+        }
 
         $moodleConnection->delete();
 
