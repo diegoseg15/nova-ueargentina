@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MoodleConnection extends Model
 {
@@ -32,6 +33,16 @@ class MoodleConnection extends Model
     public function institution(): BelongsTo
     {
         return $this->belongsTo(Institution::class);
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(MoodleStudent::class, 'moodle_connection_id');
+    }
+
+    public function hasAssociatedPayments(): bool
+    {
+        return $this->students()->whereHas('payments')->exists();
     }
 
     public function setHostAttribute(string $value): void

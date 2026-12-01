@@ -61,4 +61,9 @@ class MoodleStudent extends Model
     {
         return $this->hasMany(MoodleStudentEnrollment::class);
     }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(StudentPayment::class, 'moodle_student_id');
+    }
 }
